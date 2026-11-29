@@ -1,0 +1,36 @@
+{
+  "schema_version": "demo-v1",
+  "domain": "铁路信号实训：道岔反位无表示（教学模拟）",
+  "mode": "DEMO_ONLY",
+  "symptom": "演示道岔反位无表示",
+  "faults": [
+    {"id":"H_SRC","name":"虚构供电环节异常","description":"仅为教学假设，不代表ZDJ9实际供电故障"},
+    {"id":"H_A","name":"虚构反馈段A异常","description":"仅为教学假设，不对应实物端子"},
+    {"id":"H_B","name":"虚构反馈段B异常","description":"仅为教学假设，不对应实物端子"}
+  ],
+  "tests": [
+    {"id":"T_SOURCE","name":"读取虚构上游状态记录","description":"在演示软件中核对上游记录，不进行真实电气测量","duration_min":2,"input_type":"enum","allowed_results":["normal","abnormal","unknown"],"approved":false,"demo_only":true,"source":"DEMO_ONLY"},
+    {"id":"T_MID","name":"读取虚构中段状态记录","description":"在演示软件中核对中段记录，不对应实际柜内测点","duration_min":1,"input_type":"enum","allowed_results":["normal","abnormal","unknown"],"approved":false,"demo_only":true,"source":"DEMO_ONLY"},
+    {"id":"T_END","name":"读取虚构末端状态记录","description":"在演示软件中核对末端记录，仅供展示零信息增益任务","duration_min":3,"input_type":"enum","allowed_results":["normal","abnormal","unknown"],"approved":false,"demo_only":true,"source":"DEMO_ONLY"}
+  ],
+  "predictions": {
+    "H_SRC":{"T_SOURCE":"abnormal","T_MID":"abnormal","T_END":"abnormal"},
+    "H_A":{"T_SOURCE":"normal","T_MID":"abnormal","T_END":"abnormal"},
+    "H_B":{"T_SOURCE":"normal","T_MID":"normal","T_END":"abnormal"}
+  },
+  "scenarios": [
+    {"id":"scenario-01","label":"演示案例01","truth":"H_A"},
+    {"id":"scenario-02","label":"演示案例02","truth":"H_B"},
+    {"id":"scenario-03","label":"演示案例03","truth":"H_SRC"}
+  ],
+  "retests": [
+    {"id":"R1","name":"模拟反馈状态复核","description":"教学记录确认，不涉及真实联锁动作"},
+    {"id":"R2","name":"模拟联锁显示核对","description":"教学记录确认，不代表真实设备复位"},
+    {"id":"R3","name":"模拟故障工单复核","description":"检查记录与模拟故障案例一致"}
+  ],
+  "approved_facts": [
+    {"id":"DOC01","content":"按学校现有实训平台说明书第15页道岔控制组合章节，反位时2DQJ落下、FBJ吸起；定位时2DQJ吸起、DBJ吸起。属于说明书示例状态关系，实际设备应以当前已核对资料为准。","source":"学校实训平台说明书第15页，4.3节"},
+    {"id":"DOC02","content":"实训平台说明书介绍道岔控制组合、分线盘及ZDJ9转辙机。说明书没有提供本演示中T_SOURCE、T_MID、T_END的实际电气端子。","source":"学校实训平台说明书第15-17页"},
+    {"id":"DEMO_NOTE","content":"本演示中的H_SRC、H_A、H_B及T_SOURCE、T_MID、T_END均为虚构教学对象，只能用于说明人机协同诊断流程。","source":"软件模拟说明"}
+  ]
+}

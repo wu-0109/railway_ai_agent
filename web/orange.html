@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>铁道信号故障诊断智能体</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#173048;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#102c4c;border-bottom:3px solid #e7a057;color:#fff;padding:20px max(16px,calc((100% - 820px)/2))}
+header h1{font-size:clamp(19px,4vw,24px);margin:0}main{width:min(820px,calc(100% - 32px));margin:24px auto}
+.card{background:white;border:1px solid #d6e1eb;border-radius:12px;margin-bottom:14px;overflow:hidden}
+.card h2{font-size:16px;margin:0}.heading,.controls,.voice{padding:14px 16px}.heading,.row,.chatrow{display:flex;align-items:center;gap:8px}
+.heading{justify-content:space-between}.row{flex-wrap:wrap}.controls{border-top:1px solid #e0e8ef}.status{color:#375b77;margin:10px 0 0}
+.chatlog{height:clamp(230px,48vh,520px);overflow:auto;padding:16px;background:#f8fafc;border-top:1px solid #e0e8ef;display:flex;flex-direction:column;gap:9px}
+.bubble{padding:9px 12px;max-width:88%;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.ai{align-self:flex-start;background:white;border:1px solid #dfe7ef}.bubble.user{align-self:flex-end;background:#e2eff9}
+button,input{font:inherit;border:1px solid #b7cadd;border-radius:7px;padding:7px 11px}button{background:#edf4fa;color:#153b60;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+button.primary{background:#1663a4;color:#fff;border-color:#1663a4}input{flex:1;min-width:0}audio{display:block;max-width:100%;height:36px;margin-top:9px}audio[hidden]{display:none}
+.hint{font-size:13px;color:#456580}.voice .row{margin-top:8px}.media{margin-top:8px}.media label{display:block;color:#365674;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>铁道信号故障诊断智能体</h1></header>
+<main>
+  <section class="card" aria-labelledby="chatTitle">
+    <div class="heading"><h2 id="chatTitle">AI 对话</h2><button id="orangeReset" type="button">新对话</button></div>
+    <div id="chatlog" class="chatlog" role="log" aria-label="对话记录" aria-live="polite"></div>
+    <div class="controls">
+      <form class="chatrow"><input id="chatInput" aria-label="输入问题" maxlength="1000" placeholder="输入问题或核对转写文字" autocomplete="off"><button id="chatSend" class="primary">发送</button></form>
+      <audio id="orangePlayer" aria-label="回复语音" controls hidden></audio>
+    </div>
+  </section>
+  <section class="card voice" aria-labelledby="voiceTitle">
+    <h2 id="voiceTitle">语音转文字</h2>
+    <div class="row"><button id="orangeVoice">语音输入</button><button id="orangeTest">浏览器录音</button><button id="nativeRecord">本机麦克风录 5 秒</button></div>
+    <p id="orangeStatus" class="status" role="status">正在检查语音服务…</p>
+    <div class="media" id="previewRow" hidden><label for="recordPreview">试听刚才的录音</label><audio id="recordPreview" controls></audio></div>
+  </section>
+</main>
+<script src="/static/wav.js"></script>
+<script src="/static/orange-voice.js"></script>
+</body>
+</html>
