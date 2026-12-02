@@ -1,15 +1,12 @@
 @echo off
+rem Compatibility stub. Use the one-click launcher instead.
 cd /d "%~dp0"
+set PYTHONUTF8=1
+set PYTHONIOENCODING=utf-8
+set "PY="
+if exist ".venv\Scripts\python.exe" set "PY=.venv\Scripts\python.exe"
+if not defined PY if exist "C:\Users\1\Desktop\python\python.exe" set "PY=C:\Users\1\Desktop\python\python.exe"
+if not defined PY set "PY=python"
+"%PY%" launch.py
 echo.
-.venv\Scripts\python.exe lan_url.py
-echo   Keep this window OPEN. Press Ctrl+C to stop.
-echo.
-.venv\Scripts\python.exe -c "import langgraph, langgraph.checkpoint.sqlite" >nul 2>&1
-if errorlevel 1 (
-  echo   [fix] LangGraph missing, installing requirements-langgraph.txt ...
-  .venv\Scripts\python.exe -m pip install -r requirements-langgraph.txt
-)
-.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000
-echo.
-echo   Backend stopped.
 pause

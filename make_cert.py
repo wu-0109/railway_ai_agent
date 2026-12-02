@@ -19,6 +19,13 @@ KEY = CERT_DIR / "key.pem"
 
 
 def detect_lan_ip() -> str:
+    try:
+        from lan_url import detect_lan_ip as _detect
+        ip = _detect()
+        if ip:
+            return ip
+    except Exception:
+        pass
     for target in ("223.5.5.5", "8.8.8.8", "114.114.114.114"):
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -98,8 +105,9 @@ def generate(ip: str) -> bool:
         return result.returncode == 0
 
 
-def main() -> int:
-    ip = detect_lan_ip()
+def main_for(ip: str) -> int:
+    """按指定 IP 确保证书有效（供 launch.py 调用，避免两处探测结果不一致）。"""
+    ip = ip or detect_lan_ip()
     if cert_contains_ip(ip):
         print(f"  证书已就绪，覆盖当前 IP {ip}")
         return 0
@@ -109,6 +117,10 @@ def main() -> int:
         return 0
     print("  [错误] 证书生成失败，HTTPS 无法启动。")
     return 1
+
+
+def main() -> int:
+    return main_for(detect_lan_ip())
 
 
 if __name__ == "__main__":
