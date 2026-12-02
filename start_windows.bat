@@ -1,8 +1,7 @@
 @echo off
 cd /d "%~dp0"
 echo.
-echo   Local URL  : http://127.0.0.1:8000/
-echo   LAN URL    : http://192.168.1.102:8000/  (same Wi-Fi, for phone / tablet / friend)
+.venv\Scripts\python.exe lan_url.py
 echo   Keep this window OPEN. Press Ctrl+C to stop.
 echo.
 .venv\Scripts\python.exe -c "import langgraph, langgraph.checkpoint.sqlite" >nul 2>&1
