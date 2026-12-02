@@ -9,8 +9,8 @@ echo   STEP 2   python -m venv .venv
 call python.bat -m venv .venv
 if errorlevel 1 goto :fail
 echo.
-echo   STEP 3   .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+echo   STEP 3   .venv\Scripts\python.exe -m pip install -r requirements-langgraph.txt
+.venv\Scripts\python.exe -m pip install -r requirements-langgraph.txt
 if errorlevel 1 goto :fail
 echo.
 echo   SETUP OK.  Now start the backend:
