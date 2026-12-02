@@ -54,18 +54,25 @@ def detect_lan_ip() -> str:
 
 def main() -> int:
     ip = detect_lan_ip()
+    https = "--https" in sys.argv
+    scheme = "https" if https else "http"
     print("=" * 68)
     print(" 智能体访问地址（本机已监听 0.0.0.0，同网络均可访问）")
     print("=" * 68)
-    print(f"  你自己：      http://127.0.0.1:{PORT}/")
+    print(f"  你自己：      {scheme}://127.0.0.1:{PORT}/")
     if ip:
-        print(f"  平板/好友：   http://{ip}:{PORT}/")
-        print(f"  健康检查：    http://{ip}:{PORT}/api/health")
-        print("  条件：对方必须和你的电脑连同一个路由器，且防火墙已放行 8000。")
+        print(f"  平板/好友：   {scheme}://{ip}:{PORT}/")
+        print(f"  健康检查：    {scheme}://{ip}:{PORT}/api/health")
+        if https:
+            print("  首次打开会提示证书不受信任：点「高级」→「继续前往」即可。")
+            print("  必须用 HTTPS，否则平板/笔记本的浏览器会禁用麦克风。")
+        else:
+            print("  条件：对方必须和你的电脑连同一个路由器，且防火墙已放行 8000。")
+            print("  需要语音输入请改用 start_https_windows.bat 启动。")
         if "--file" in sys.argv:
             out = ROOT / "runtime" / "lan_url.txt"
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(f"http://{ip}:{PORT}/\n", encoding="utf-8")
+            out.write_text(f"{scheme}://{ip}:{PORT}/\n", encoding="utf-8")
             print(f"  已写入：      {out}")
     else:
         print("  [!] 没探测到局域网 IP，请检查是否已连接 Wi-Fi，或用 ipconfig 手动查 IPv4。")
